@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koh Samui 2027 🌴</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sun: #FFD166; --ocean: #06D6A0; --coral: #EF476F;
+      --sky: #118AB2; --night: #073B4C; --sand: #FFF8EC; --text: #0a1f2e;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--sand); color:var(--text); overflow-x:hidden; }
+
+    /* HERO */
+    #hero { min-height:100vh; background:var(--night); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; text-align:center; padding:6rem 2rem 4rem; }
+    .hero-bg { position:absolute; inset:0; background: radial-gradient(ellipse 80% 50% at 20% 80%,rgba(6,214,160,.25),transparent 60%), radial-gradient(ellipse 60% 60% at 80% 20%,rgba(255,209,102,.2),transparent 55%), radial-gradient(ellipse 50% 70% at 50% 50%,rgba(239,71,111,.1),transparent 70%); }
+    .stars { position:absolute; inset:0; pointer-events:none; }
+    .star { position:absolute; width:2px; height:2px; border-radius:50%; background:white; animation:twinkle var(--d,3s) infinite var(--dl,0s); }
+    @keyframes twinkle { 0%,100%{opacity:.15} 50%{opacity:1} }
+    .hero-tag { font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--ocean); background:rgba(6,214,160,.12); border:1px solid rgba(6,214,160,.3); padding:.4rem 1.2rem; border-radius:100px; margin-bottom:1.8rem; position:relative; animation:fadeUp 1s both; }
+    .hero-title { font-family:'Syne',sans-serif; font-size:clamp(4.5rem,15vw,12rem); font-weight:900; line-height:.86; color:#fff; position:relative; animation:fadeUp 1s .2s both; }
+    .hero-title span { color:var(--sun); display:block; }
+    .hero-sub { font-size:1rem; font-weight:300; color:rgba(255,255,255,.6); margin-top:1.4rem; letter-spacing:.06em; position:relative; animation:fadeUp 1s .4s both; }
+    .hero-persons { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin-top:2rem; position:relative; animation:fadeUp 1s .6s both; }
+    .p-chip { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:100px; padding:.4rem 1rem; font-size:.8rem; color:rgba(255,255,255,.8); transition:all .2s; cursor:default; }
+    .p-chip:hover { background:rgba(6,214,160,.15); border-color:var(--ocean); color:var(--ocean); }
+    .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.4rem; color:rgba(255,255,255,.3); font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; animation:fadeUp 1s 1.2s both; }
+    .scroll-line { width:1px; height:44px; background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent); animation:pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    /* COUNTDOWN */
+    #cdown { background:var(--night); padding:2.5rem 1.5rem; text-align:center; border-top:1px solid rgba(255,255,255,.06); }
+    .cd-label { font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--ocean); margin-bottom:1.2rem; }
+    .cd-grid { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+    .cd-box { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:1rem 1.5rem; min-width:78px; }
+    .cd-num { font-family:'Syne',sans-serif; font-size:2.4rem; font-weight:900; color:var(--sun); line-height:1; }
+    .cd-unit { font-size:.63rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.38); margin-top:.2rem; }
+
+    /* CATEGORY NAV */
+    #cat-nav { position:sticky; top:0; z-index:90; background:rgba(255,255,255,.93); backdrop-filter:blur(20px); border-bottom:1px solid rgba(7,59,76,.09); padding:0 1rem; }
+    .cni { max-width:1100px; margin:0 auto; display:flex; overflow-x:auto; scrollbar-width:none; }
+    .cni::-webkit-scrollbar { display:none; }
+    .cat-btn { flex-shrink:0; display:flex; align-items:center; gap:.4rem; padding:.85rem 1.1rem; font-family:'DM Sans',sans-serif; font-size:.82rem; font-weight:500; color:#999; background:none; border:none; border-bottom:2.5px solid transparent; cursor:pointer; transition:all .22s; white-space:nowrap; }
+    .cat-btn:hover { color:var(--night); }
+    .cat-btn.active { color:var(--night); border-bottom-color:var(--ocean); font-weight:700; }
+    .cat-btn .ci { font-size:.95rem; }
+    @media(max-width:680px){ .cat-btn { padding:.75rem .8rem; font-size:.76rem; } .cat-btn .ci { display:none; } }
+
+    /* SECTIONS */
+    .sec { padding:4rem 1.5rem; display:none; }
+    .sec.active { display:block; }
+    .inn { max-width:1100px; margin:0 auto; }
+    .s-lbl { font-size:.68rem; font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:var(--ocean); margin-bottom:.5rem; }
+    .s-ttl { font-family:'Syne',sans-serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:800; line-height:1.05; color:var(--night); margin-bottom:2rem; }
+
+    /* dark section overrides */
+    .dark .s-ttl { color:#fff; } .dark .s-lbl { color:var(--sun); }
+    #sec-flug { background:linear-gradient(135deg,var(--sky),var(--night)); }
+    #sec-aktiv { background:var(--night); }
+    #sec-safe  { background:var(--night); }
+    #sec-safe .s-lbl { color:var(--coral); }
+
+    /* FLIGHT */
+    .f-card { background:rgba(255,255,255,.09); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.15); border-radius:22px; padding:2rem; display:grid; gap:1.4rem; }
+    .f-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .f-time { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:900; color:#fff; }
+    .f-airport { font-size:.7rem; color:rgba(255,255,255,.5); letter-spacing:.08em; }
+    .f-mid { flex:1; display:flex; flex-direction:column; align-items:center; gap:.3rem; min-width:110px; }
+    .f-dur { font-size:.7rem; color:rgba(255,255,255,.55); }
+    .f-track { width:100%; height:2px; background:rgba(255,255,255,.18); position:relative; display:flex; align-items:center; justify-content:center; }
+    .f-track::before,.f-track::after { content:''; width:6px; height:6px; border-radius:50%; background:var(--sun); position:absolute; }
+    .f-track::before{left:0} .f-track::after{right:0}
+    .f-stops { font-size:.66rem; background:rgba(255,209,102,.2); border:1px solid var(--sun); color:var(--sun); padding:.15rem .6rem; border-radius:100px; }
+    .f-div { height:1px; background:rgba(255,255,255,.1); }
+    .f-price { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .price-big { font-family:'Syne',sans-serif; font-size:1.9rem; font-weight:900; color:var(--sun); }
+    .price-note { font-size:.76rem; color:rgba(255,255,255,.45); }
+    .a-badge { background:rgba(255,255,255,.1); border-radius:8px; padding:.3rem .7rem; font-size:.7rem; color:rgba(255,255,255,.7); display:inline-block; margin-bottom:.35rem; }
+    .timeline { position:relative; padding-left:2rem; margin-top:2rem; }
+    .timeline::before { content:''; position:absolute; left:7px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--ocean),rgba(255,255,255,.08)); }
+    .tl-i { position:relative; padding-bottom:1.7rem; }
+    .tl-dot { position:absolute; left:-2rem; top:4px; width:14px; height:14px; border-radius:50%; background:var(--ocean); border:3px solid rgba(7,59,76,.9); }
+    .tl-date { font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ocean); }
+    .tl-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.93rem; color:#fff; margin:.18rem 0 .1rem; }
+    .tl-desc { font-size:.78rem; color:rgba(255,255,255,.42); }
+
+    /* CARDS */
+    .cg { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:1.2rem; }
+    .card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 3px 18px rgba(7,59,76,.09); transition:transform .25s,box-shadow .25s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 10px 32px rgba(7,59,76,.16); }
+    .c-ico { height:135px; display:flex; align-items:center; justify-content:center; font-size:3.4rem; }
+    .ci-teal{background:linear-gradient(135deg,var(--ocean),var(--sky))} .ci-gold{background:linear-gradient(135deg,var(--sun),#f4a261)} .ci-red{background:linear-gradient(135deg,var(--coral),#f77f00)} .ci-blue{background:linear-gradient(135deg,var(--sky),#023e8a)}
+    .c-body { padding:1.3rem; }
+    .c-body h3 { font-family:'Syne',sans-serif; font-size:.98rem; font-weight:700; margin-bottom:.35rem; }
+    .c-body p { font-size:.8rem; color:#666; line-height:1.6; }
+    .tag { display:inline-block; font-size:.64rem; font-weight:500; padding:.2rem .62rem; border-radius:100px; margin-bottom:.45rem; }
+    .tg{background:rgba(6,214,160,.12);color:var(--ocean)} .to{background:rgba(255,209,102,.22);color:#8a6500} .tr{background:rgba(239,71,111,.12);color:var(--coral)} .tb{background:rgba(17,138,178,.12);color:var(--sky)}
+
+    /* ZIMMER */
+    .zg { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:2rem; }
+    @media(max-width:540px){.zg{grid-template-columns:1fr}}
+    .z-card { background:#fff; border-radius:16px; padding:1.3rem; border:2px solid transparent; cursor:pointer; transition:all .22s; box-shadow:0 2px 10px rgba(7,59,76,.07); }
+    .z-card:hover,.z-card.active { border-color:var(--ocean); background:rgba(6,214,160,.04); }
+    .z-num { font-family:'Syne',sans-serif; font-size:1.7rem; font-weight:900; color:var(--ocean); opacity:.3; }
+    .z-ttl { font-weight:600; font-size:.93rem; margin:.22rem 0 .45rem; }
+    .z-ppl { display:flex; flex-wrap:wrap; gap:.32rem; }
+    .z-prs { font-size:.7rem; background:var(--sand); border-radius:100px; padding:.18rem .6rem; border:1px solid rgba(7,59,76,.1); }
+    .z-modal { display:none; margin-top:1.2rem; background:#fff; border-radius:16px; padding:1.4rem; box-shadow:0 4px 28px rgba(7,59,76,.12); }
+    .z-modal h4 { font-weight:600; margin-bottom:.85rem; font-size:.93rem; }
+    .z-picks { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1rem; }
+    .z-pick { background:var(--sand); border:1px solid rgba(7,59,76,.12); border-radius:100px; padding:.32rem .85rem; font-size:.78rem; cursor:pointer; transition:all .2s; font-family:'DM Sans',sans-serif; }
+    .z-pick.chosen { background:var(--ocean); color:#fff; border-color:var(--ocean); }
+    .z-done { background:var(--night); color:#fff; border:none; border-radius:100px; padding:.42rem 1.25rem; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.8rem; }
+
+    /* AKTIVITÄTEN */
+    .ag { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:1rem; }
+    .a-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:1.45rem; transition:all .28s; }
+    .a-card:hover { background:rgba(255,255,255,.1); border-color:var(--ocean); transform:translateY(-4px); }
+    .a-ico { font-size:2rem; margin-bottom:.65rem; }
+    .a-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.93rem; color:#fff; }
+    .a-desc { font-size:.76rem; color:rgba(255,255,255,.42); margin-top:.3rem; line-height:1.5; }
+
+    /* KOSTEN */
+    .kg { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.1rem; margin-bottom:2rem; }
+    .k-card { background:#fff; border-radius:18px; padding:1.4rem; box-shadow:0 2px 14px rgba(7,59,76,.08); }
+    .k-ico { font-size:1.65rem; margin-bottom:.65rem; }
+    .k-lbl { font-size:.66rem; text-transform:uppercase; letter-spacing:.1em; color:#aaa; }
+    .k-amt { font-family:'Syne',sans-serif; font-size:1.75rem; font-weight:900; color:var(--night); line-height:1.1; }
+    .k-note { font-size:.71rem; color:#bbb; margin-top:.18rem; }
+    .total-bar { background:linear-gradient(135deg,var(--night),var(--sky)); color:#fff; border-radius:18px; padding:1.8rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .t-lbl { font-size:.73rem; letter-spacing:.12em; text-transform:uppercase; opacity:.6; }
+    .t-amt { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:900; color:var(--sun); }
+    .t-note { font-size:.72rem; opacity:.5; margin-top:.2rem; }
+    .apps-r { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.7rem; }
+    .apps-box { margin-top:1.5rem; background:rgba(6,214,160,.08); border:1px solid rgba(6,214,160,.2); border-radius:16px; padding:1.4rem; }
+    .apps-box h4 { font-weight:600; margin-bottom:.7rem; font-size:.9rem; }
+
+    /* PACKLISTE */
+    .pg { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:1.2rem; }
+    .pack-cat { background:#fff; border-radius:18px; padding:1.45rem; box-shadow:0 2px 14px rgba(7,59,76,.07); }
+    .pack-cat h3 { font-family:'Syne',sans-serif; font-size:.92rem; font-weight:800; margin-bottom:.85rem; padding-bottom:.6rem; border-bottom:2px solid var(--sand); }
+    .p-item { display:flex; align-items:center; gap:.62rem; padding:.42rem 0; border-bottom:1px solid rgba(7,59,76,.05); cursor:pointer; font-size:.84rem; transition:color .18s; }
+    .p-item:last-child { border:none; }
+    .p-chk { width:16px; height:16px; border-radius:4px; border:2px solid #ddd; display:flex; align-items:center; justify-content:center; font-size:.58rem; flex-shrink:0; transition:all .2s; }
+    .p-item.done .p-chk { background:var(--ocean); border-color:var(--ocean); color:#fff; }
+    .p-item.done span { text-decoration:line-through; opacity:.4; }
+    .prog-row { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-top:1.4rem; }
+    .prog-bar { flex:1; min-width:150px; height:7px; background:#e5e5e5; border-radius:100px; overflow:hidden; }
+    .prog-fill { height:100%; background:linear-gradient(90deg,var(--ocean),var(--sky)); border-radius:100px; width:0%; transition:width .3s; }
+    .prog-txt { font-family:'Syne',sans-serif; font-weight:700; color:var(--ocean); font-size:.83rem; }
+    .reset-btn { background:transparent; border:1px solid #ddd; border-radius:100px; padding:.25rem .85rem; cursor:pointer; font-size:.7rem; color:#bbb; }
+
+    /* SICHERHEIT */
+    .nf-g { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:1rem; }
+    .nf-card { border-radius:16px; padding:1.3rem; }
+    .nf-p{background:rgba(17,138,178,.2);border:1px solid rgba(17,138,178,.3)} .nf-e{background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.3)} .nf-f{background:rgba(239,71,111,.2);border:1px solid rgba(239,71,111,.3)} .nf-m{background:rgba(6,214,160,.14);border:1px solid rgba(6,214,160,.3)}
+    .nf-ico { font-size:1.8rem; margin-bottom:.45rem; }
+    .nf-lbl { font-size:.63rem; letter-spacing:.15em; text-transform:uppercase; opacity:.5; color:#fff; }
+    .nf-num { font-family:'Syne',sans-serif; font-size:1.75rem; font-weight:900; margin-top:.12rem; }
+    .nf-p .nf-num{color:#5bcfff} .nf-e .nf-num{color:var(--sun)} .nf-f .nf-num{color:var(--coral)} .nf-m .nf-num{color:var(--ocean)}
+    .nf-sub { font-size:.72rem; color:rgba(255,255,255,.4); margin-top:.18rem; }
+    .docs-box,.group-box { border-radius:18px; padding:1.7rem; margin-top:1.5rem; }
+    .docs-box { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+    .group-box { background:rgba(6,214,160,.08); border:1px solid rgba(6,214,160,.18); }
+    .docs-box h3,.group-box h3 { font-family:'Syne',sans-serif; font-weight:800; font-size:.97rem; margin-bottom:.95rem; }
+    .docs-box h3 { color:#fff; } .group-box h3 { color:var(--night); }
+    .d-item,.g-item { display:flex; align-items:flex-start; gap:.65rem; padding:.55rem 0; border-bottom:1px solid rgba(255,255,255,.06); }
+    .group-box .d-item,.group-box .g-item { border-bottom-color:rgba(7,59,76,.07); }
+    .d-item:last-child,.g-item:last-child { border:none; }
+    .d-item .di { font-size:1.2rem; } .d-item .dt { font-weight:500; font-size:.83rem; color:#fff; } .d-item .ds { font-size:.72rem; color:rgba(255,255,255,.38); }
+    .g-item .gi { font-size:1.15rem; } .g-item .gt { font-size:.83rem; font-weight:500; color:var(--night); } .g-item .gs { font-size:.72rem; color:#888; margin-top:.1rem; }
+
+    /* OVERVIEW */
+    .ov-g { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:1.1rem; margin-bottom:2rem; }
+    .ov-stat { background:#fff; border-radius:18px; padding:1.4rem; box-shadow:0 2px 14px rgba(7,59,76,.08); text-align:center; }
+    .os-val { font-family:'Syne',sans-serif; font-size:2.1rem; font-weight:900; color:var(--night); }
+    .os-lbl { font-size:.7rem; color:#aaa; text-transform:uppercase; letter-spacing:.1em; margin-top:.15rem; }
+    .ov-cl { background:#fff; border-radius:18px; padding:1.7rem; box-shadow:0 2px 14px rgba(7,59,76,.08); margin-top:1.4rem; }
+    .ov-cl h3 { font-family:'Syne',sans-serif; font-size:.97rem; font-weight:800; margin-bottom:.9rem; }
+    .ov-task { display:flex; align-items:center; gap:.65rem; padding:.48rem 0; border-bottom:1px solid var(--sand); font-size:.85rem; cursor:pointer; }
+    .ov-task:last-child { border:none; }
+    .ot-chk { width:17px; height:17px; border-radius:5px; border:2px solid #ddd; display:flex; align-items:center; justify-content:center; font-size:.58rem; flex-shrink:0; transition:all .2s; }
+    .ov-task.done .ot-chk { background:var(--ocean); border-color:var(--ocean); color:#fff; }
+    .ov-task.done span { text-decoration:line-through; opacity:.38; }
+    .banner { background:linear-gradient(135deg,var(--night),var(--sky)); color:#fff; border-radius:20px; padding:2rem; margin-bottom:2rem; position:relative; overflow:hidden; }
+    .banner::after { content:'🌴'; position:absolute; right:-8px; bottom:-12px; font-size:7rem; opacity:.12; pointer-events:none; }
+    .banner h2 { font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:900; margin-bottom:.3rem; }
+    .banner p { font-size:.84rem; opacity:.65; }
+
+    footer { background:var(--night); color:rgba(255,255,255,.32); text-align:center; padding:1.8rem; font-size:.76rem; border-top:1px solid rgba(255,255,255,.06); }
+    footer span { color:var(--coral); }
+
+    .fade { opacity:0; transform:translateY(18px); transition:opacity .55s ease,transform .55s ease; }
+    .fade.in { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="hero-tag">🌴 Reiseplanung · 6 Personen</div>
+  <h1 class="hero-title">KOH<span>SAMUI</span></h1>
+  <p class="hero-sub">Thailand &nbsp;·&nbsp; 7. – 28. Juli 2027 &nbsp;·&nbsp; 21 Tage Paradise</p>
+  <div class="hero-persons">
+    <div class="p-chip">Cemre · 078 897 16 98</div>
+    <div class="p-chip">Alessio · 079 618 07 05</div>
+    <div class="p-chip">Roko · 076 816 23 36</div>
+    <div class="p-chip">Bertan · 076 429 11 79</div>
+    <div class="p-chip">Filip · 076 201 72 51 (2 Wo)</div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- COUNTDOWN -->
+<div id="cdown">
+  <div class="cd-label">⏳ Abflug in</div>
+  <div class="cd-grid">
+    <div class="cd-box"><div class="cd-num" id="cd-d">—</div><div class="cd-unit">Tage</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-h">—</div><div class="cd-unit">Stunden</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-m">—</div><div class="cd-unit">Minuten</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-s">—</div><div class="cd-unit">Sekunden</div></div>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<nav id="cat-nav">
+  <div class="cni">
+    <button class="cat-btn active" onclick="show('overview',this)"><span class="ci">🗺️</span> Übersicht</button>
+    <button class="cat-btn" onclick="show('flug',this)"><span class="ci">✈️</span> Flug</button>
+    <button class="cat-btn" onclick="show('unterkunft',this)"><span class="ci">🏠</span> Unterkunft</button>
+    <button class="cat-btn" onclick="show('aktiv',this)"><span class="ci">🎯</span> Aktivitäten</button>
+    <button class="cat-btn" onclick="show('kosten',this)"><span class="ci">💸</span> Kosten</button>
+    <button class="cat-btn" onclick="show('pack',this)"><span class="ci">🧳</span> Packliste</button>
+    <button class="cat-btn" onclick="show('safe',this)"><span class="ci">🚨</span> Sicherheit</button>
+  </div>
+</nav>
+
+<!-- ═══ ÜBERSICHT ═══ -->
+<section class="sec active" id="sec-overview">
+  <div class="inn">
+    <div class="banner fade"><h2>Koh Samui 2027 🌴</h2><p>21 Tage Thailand · Villa in Chaweng · Party, Abenteuer & Entspannung pur</p></div>
+    <div class="ov-g fade">
+      <div class="ov-stat"><div class="os-val">21</div><div class="os-lbl">Tage</div></div>
+      <div class="ov-stat"><div class="os-val">5+</div><div class="os-lbl">Personen</div></div>
+      <div class="ov-stat"><div class="os-val">4</div><div class="os-lbl">Zimmer</div></div>
+      <div class="ov-stat"><div class="os-val">1'293</div><div class="os-lbl">CHF Flug p.P.</div></div>
+      <div class="ov-stat"><div class="os-val">3'079</div><div class="os-lbl">CHF Villa total</div></div>
+      <div class="ov-stat"><div class="os-val">~4'300</div><div class="os-lbl">CHF Gesamt p.P.</div></div>
+    </div>
+    <div class="ov-cl fade">
+      <h3>📋 Master-Checkliste – Reiseplanung</h3>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>✈️ Flüge vergleichen &amp; buchen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>🏠 Airbnb Villa buchen (Storno-Deadline: 8. Mai 2027!)</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>🛵 Mietwagen oder Motorrad organisieren</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>💱 Währung prüfen &amp; CHF → THB tauschen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>📱 Reise-SIM / Handy-Abo für Thailand besorgen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>🪪 Reisepass / ID Gültigkeit prüfen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>📋 Dokument-Kopien anfertigen (Ausweis, Ticket)</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>💬 WhatsApp-Gruppe für alle erstellen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>👑 Planungsleiter bestimmen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>🌡️ Reiseimpfungen prüfen (Hepatitis A, Typhus …)</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>🏥 Reiseversicherung abschliessen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>💰 Budget festlegen &amp; Fixkosten aufteilen</span></div>
+      <div class="ov-task" onclick="toggleTask(this)"><div class="ot-chk"></div><span>🧳 Koffer packen (Packliste-Tab nutzen!)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FLUG ═══ -->
+<section class="sec dark" id="sec-flug">
+  <div class="inn">
+    <div class="s-lbl">✈️ Transport</div>
+    <h2 class="s-ttl">Flugplan</h2>
+    <div class="f-card fade">
+      <div class="f-row">
+        <div><div class="f-time">22:00</div><div class="f-airport">ZRH · Zürich · 7. Juli 2027</div></div>
+        <div class="f-mid">
+          <div class="f-dur">18 Std. 35 Min.</div>
+          <div class="f-track"><div class="f-stops">2 Stopps</div></div>
+          <div class="f-dur" style="font-size:.61rem;opacity:.35">Emirates Airlines</div>
+        </div>
+        <div style="text-align:right"><div class="f-time">21:35</div><div class="f-airport">USM · Koh Samui · 8. Juli 2027</div></div>
+      </div>
+      <div class="f-div"></div>
+      <div class="f-row">
+        <div><div class="f-time">13:30</div><div class="f-airport">USM · Koh Samui · 28. Juli 2027</div></div>
+        <div class="f-mid">
+          <div class="f-dur">29 Std.</div>
+          <div class="f-track"><div class="f-stops">2 Stopps</div></div>
+          <div class="f-dur" style="font-size:.61rem;opacity:.35">Etihad Airways (PG)</div>
+        </div>
+        <div style="text-align:right"><div class="f-time">13:30</div><div class="f-airport">ZRH · Zürich · 29. Juli 2027</div></div>
+      </div>
+      <div class="f-div"></div>
+      <div class="f-price">
+        <div><div class="price-note">Preis pro Person</div><div class="price-big">1'293 CHF</div><div class="price-note">Flexibilitäts-Upgrades verfügbar · Am günstigsten</div></div>
+        <div><div class="a-badge">🔴 Emirates Airlines</div><br><div class="a-badge">🟡 Etihad Airways</div></div>
+      </div>
+    </div>
+
+    <div class="fade" style="margin-top:2.5rem">
+      <div style="font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:1.1rem;letter-spacing:.08em;text-transform:uppercase">Reise-Timeline</div>
+      <div class="timeline">
+        <div class="tl-i"><div class="tl-dot"></div><div class="tl-date">7. Juli · 22:00</div><div class="tl-name">✈️ Abflug Zürich ZRH</div><div class="tl-desc">Treffpunkt Flughafen Zürich · Check-in ca. 19:00 Uhr</div></div>
+        <div class="tl-i"><div class="tl-dot"></div><div class="tl-date">8. Juli · 21:35</div><div class="tl-name">🌴 Ankunft Koh Samui USM</div><div class="tl-desc">Transfer zur Villa in Chaweng · Erster Tropical Night!</div></div>
+        <div class="tl-i"><div class="tl-dot" style="background:var(--sun)"></div><div class="tl-date">9. – 27. Juli 2027</div><div class="tl-name">☀️ Paradise Mode – 21 Tage</div><div class="tl-desc">Strand, Aktivitäten, Nightlife, Pool-Villa, Abenteuer</div></div>
+        <div class="tl-i"><div class="tl-dot" style="background:var(--coral)"></div><div class="tl-date">28. Juli · 13:30</div><div class="tl-name">🛫 Rückflug USM → ZRH</div><div class="tl-desc">Etihad Airways · Ankunft Zürich 29. Juli 13:30</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ UNTERKUNFT ═══ -->
+<section class="sec" id="sec-unterkunft">
+  <div class="inn">
+    <div class="s-lbl">🏠 Unterkunft</div>
+    <h2 class="s-ttl">Die Villa</h2>
+    <div class="cg fade">
+      <div class="card"><div class="c-ico ci-teal">🏊</div><div class="c-body"><div class="tag tg">Highlight</div><h3>Poolvilla mit Billard</h3><p>Geräumige Airbnb-Villa mit Pool, Billardtisch und Fitnessraum im Herzen von Chaweng.</p></div></div>
+      <div class="card"><div class="c-ico ci-blue">📍</div><div class="c-body"><div class="tag tb">Location</div><h3>Chaweng, Koh Samui</h3><p>Beste Lage – Strand, Restaurants, Clubs und Massagen alles fussläufig erreichbar.</p></div></div>
+      <div class="card"><div class="c-ico ci-gold">⭐</div><div class="c-body"><div class="tag to">Airbnb</div><h3>Top Bewertungen</h3><p>Hohe Gästebewertungen. Kostenlose Stornierung bis Sa., 8. Mai 2027 – nicht vergessen!</p></div></div>
+      <div class="card"><div class="c-ico ci-red">💰</div><div class="c-body"><div class="tag tr">Fixkosten</div><h3>CHF 3'079 total</h3><p>Für 21 Nächte = ~CHF 513 pro Person oder nur CHF 147 p.P. pro Woche!</p></div></div>
+    </div>
+
+    <div style="margin-top:2.5rem" class="fade">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.18rem;margin-bottom:.35rem">Zimmeraufteilung</h3>
+      <p style="color:#999;font-size:.8rem;margin-bottom:1.1rem">Klicke auf ein Zimmer um Personen zuzuweisen</p>
+      <div class="zg">
+        <div class="z-card" onclick="openZ(this,1)"><div class="z-num">01</div><div class="z-ttl">Zimmer 1</div><div class="z-ppl" id="zp-1"><div class="z-prs">Offen</div></div></div>
+        <div class="z-card" onclick="openZ(this,2)"><div class="z-num">02</div><div class="z-ttl">Zimmer 2</div><div class="z-ppl" id="zp-2"><div class="z-prs">Offen</div></div></div>
+        <div class="z-card" onclick="openZ(this,3)"><div class="z-num">03</div><div class="z-ttl">Zimmer 3</div><div class="z-ppl" id="zp-3"><div class="z-prs">Offen</div></div></div>
+        <div class="z-card" onclick="openZ(this,4)"><div class="z-num">04</div><div class="z-ttl">Zimmer 4</div><div class="z-ppl" id="zp-4"><div class="z-prs">Offen</div></div></div>
+      </div>
+      <div class="z-modal" id="z-modal">
+        <h4>Wer schläft in <span id="z-lbl" style="color:var(--ocean)">Zimmer 1</span>?</h4>
+        <div class="z-picks" id="z-picks"></div>
+        <button class="z-done" onclick="saveZ()">Speichern ✓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AKTIVITÄTEN ═══ -->
+<section class="sec dark" id="sec-aktiv">
+  <div class="inn">
+    <div class="s-lbl">🎯 Vor Ort</div>
+    <h2 class="s-ttl">Aktivitäten</h2>
+    <div class="ag fade">
+      <div class="a-card"><div class="a-ico">🏛️</div><div class="a-name">Sehenswürdigkeiten</div><div class="a-desc">Big Buddha, Temples, Fisherman's Village &amp; Viewpoints</div></div>
+      <div class="a-card"><div class="a-ico">🎣</div><div class="a-name">Angeln</div><div class="a-desc">Hochseeangeln mit lokalen Guides – günstig &amp; epic</div></div>
+      <div class="a-card"><div class="a-ico">🤿</div><div class="a-name">Harpunieren</div><div class="a-desc">Unterwasserjagd in kristallklarem Wasser</div></div>
+      <div class="a-card"><div class="a-ico">🚤</div><div class="a-name">Motorboot mieten</div><div class="a-desc">Inselhopping zu Ko Tao &amp; Ko Nang Yuan</div></div>
+      <div class="a-card"><div class="a-ico">🥾</div><div class="a-name">Wandern &amp; Sport</div><div class="a-desc">Jungle Trails + Fitnessraum direkt in der Villa</div></div>
+      <div class="a-card"><div class="a-ico">🐘</div><div class="a-name">Elefanten</div><div class="a-desc">Ethische Elefantenreservate auf der Insel</div></div>
+      <div class="a-card"><div class="a-ico">💆</div><div class="a-name">Massagen</div><div class="a-desc">Thai Massage ab 200 THB – überall verfügbar</div></div>
+      <div class="a-card"><div class="a-ico">🎉</div><div class="a-name">Clubs &amp; Bars</div><div class="a-desc">Chaweng Walking Street – Nightlife bis morgens</div></div>
+      <div class="a-card"><div class="a-ico">🍜</div><div class="a-name">Street Food</div><div class="a-desc">Night Markets, frische Meeresfrüchte, Pad Thai</div></div>
+      <div class="a-card"><div class="a-ico">🌊</div><div class="a-name">Strand &amp; Pool</div><div class="a-desc">Chaweng Beach, Lamai Beach – traumhaft schön</div></div>
+      <div class="a-card"><div class="a-ico">🎱</div><div class="a-name">Billard Villa</div><div class="a-desc">Billardtisch direkt in der Villa für Abende</div></div>
+      <div class="a-card"><div class="a-ico">🛵</div><div class="a-name">Motorrad-Tour</div><div class="a-desc">Die ganze Insel auf dem Scooter erkunden</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KOSTEN ═══ -->
+<section class="sec" id="sec-kosten">
+  <div class="inn">
+    <div class="s-lbl">💸 Budget</div>
+    <h2 class="s-ttl">Kosten &amp; Finanzen</h2>
+    <div class="kg fade">
+      <div class="k-card"><div class="k-ico">✈️</div><div class="k-lbl">Flug p.P.</div><div class="k-amt">1'293 CHF</div><div class="k-note">Hin &amp; Zurück · Emirates / Etihad</div></div>
+      <div class="k-card"><div class="k-ico">🏠</div><div class="k-lbl">Unterkunft p.P.</div><div class="k-amt">~513 CHF</div><div class="k-note">21 Nächte Villa Airbnb total</div></div>
+      <div class="k-card"><div class="k-ico">🛵</div><div class="k-lbl">Transport / Tag</div><div class="k-amt">20+ CHF</div><div class="k-note">Auto CHF 4 → 20+ tägl. oder Motorrad</div></div>
+      <div class="k-card"><div class="k-ico">💵</div><div class="k-lbl">Empf. Cash p.P.</div><div class="k-amt">2'500 CHF</div><div class="k-note">2'000–2'500 für alle Ausgaben</div></div>
+    </div>
+    <div class="total-bar fade">
+      <div><div class="t-lbl">Geschätzte Gesamtkosten pro Person</div><div class="t-amt">~4'300 CHF</div><div class="t-note">Flug + Unterkunft + Transport + Taschengeld</div></div>
+      <div style="text-align:right"><div style="font-size:.72rem;opacity:.5;margin-bottom:.25rem">💡 Tipp</div><div style="font-size:.8rem">Jeder zahlt so viel er will.<br>Währung vor Ort tauschen!</div></div>
+    </div>
+    <div class="apps-box fade">
+      <h4>📱 Wichtige Apps für Thailand</h4>
+      <div class="apps-r">
+        <span class="tag tg">Handy-Abo Thailand</span>
+        <span class="tag tb">Google Maps</span>
+        <span class="tag to">Grab (Transport)</span>
+        <span class="tag tr">Google Translate</span>
+        <span class="tag tg">Airbnb</span>
+        <span class="tag tb">Google Pay</span>
+        <span class="tag to">XE Currency</span>
+        <span class="tag tr">Booking.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKLISTE ═══ -->
+<section class="sec" id="sec-pack">
+  <div class="inn">
+    <div class="s-lbl">🧳 Checklist</div>
+    <h2 class="s-ttl">Packliste</h2>
+    <p style="color:#aaa;font-size:.82rem;margin-bottom:1.4rem">Klick zum Abhaken – wird im Browser gespeichert!</p>
+    <div class="pg fade" id="pg"></div>
+    <div class="prog-row fade">
+      <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+      <div class="prog-txt" id="pt">0 / 0</div>
+      <button class="reset-btn" onclick="resetPack()">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SICHERHEIT ═══ -->
+<section class="sec dark" id="sec-safe">
+  <div class="inn">
+    <div class="s-lbl" style="color:var(--coral)">🚨 Sicherheit</div>
+    <h2 class="s-ttl">Notfälle &amp; Sicherheit</h2>
+    <div class="nf-g fade">
+      <div class="nf-card nf-p"><div class="nf-ico">👮</div><div class="nf-lbl">Touristen Polizei</div><div class="nf-num">1699</div><div class="nf-sub">24/7 auf Englisch</div></div>
+      <div class="nf-card nf-e"><div class="nf-ico">🚑</div><div class="nf-lbl">Notruf Emergency</div><div class="nf-num">1151</div><div class="nf-sub">Ambulanz &amp; Notfall</div></div>
+      <div class="nf-card nf-f"><div class="nf-ico">🔥</div><div class="nf-lbl">Feuerwehr</div><div class="nf-num">106 / 199</div><div class="nf-sub">Notruf bei Feuer</div></div>
+      <div class="nf-card nf-m"><div class="nf-ico">✈️</div><div class="nf-lbl">Treffpunkt</div><div class="nf-num">ZRH</div><div class="nf-sub">Flughafen Zürich</div></div>
+    </div>
+    <div class="docs-box fade">
+      <h3>📋 Dokumente – Kopien mitnehmen!</h3>
+      <div class="d-item"><div class="di">🪪</div><div><div class="dt">Ausweis / Reisepass</div><div class="ds">Scan + Foto im Handy speichern</div></div></div>
+      <div class="d-item"><div class="di">🎫</div><div><div class="dt">Tickets &amp; Buchungsbestätigungen</div><div class="ds">Flug, Villa, Aktivitäten ausgedruckt</div></div></div>
+      <div class="d-item"><div class="di">🏥</div><div><div class="dt">Reiseversicherung</div><div class="ds">Policen-Nr. &amp; Notfallnummer notieren</div></div></div>
+      <div class="d-item"><div class="di">💳</div><div><div class="dt">Notfall-Kreditkarte</div><div class="ds">Separate Reserve-Karte mitführen</div></div></div>
+    </div>
+    <div class="group-box fade" style="background:rgba(6,214,160,.08);border:1px solid rgba(6,214,160,.2)">
+      <h3 style="color:#fff">👥 Gruppenorganisation (SEHR WICHTIG!)</h3>
+      <div class="d-item"><div class="di">👑</div><div><div class="dt">Planungsleiter bestimmen</div><div class="ds" style="color:rgba(255,255,255,.4)">Eine Person behält den Überblick</div></div></div>
+      <div class="d-item"><div class="di">💬</div><div><div class="dt">WhatsApp-Gruppe erstellen</div><div class="ds" style="color:rgba(255,255,255,.4)">Für Updates, Koordination &amp; Notfälle</div></div></div>
+      <div class="d-item"><div class="di">🤝</div><div><div class="dt">Erwartungen klären</div><div class="ds" style="color:rgba(255,255,255,.4)">Budget, Aktivitäten, Schlafzeiten – vorab besprechen</div></div></div>
+      <div class="d-item"><div class="di">📍</div><div><div class="dt">Standort teilen</div><div class="ds" style="color:rgba(255,255,255,.4)">Find My / Google Maps Live-Standort aktivieren</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>Made with <span>♥</span> für Koh Samui 2027 &nbsp;·&nbsp; 7.–28. Juli &nbsp;·&nbsp; 🌴</footer>
+
+<script>
+// STARS
+const starsCont = document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div'); s.className='star';
+  s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+  s.style.setProperty('--d',(2+Math.random()*4)+'s');
+  s.style.setProperty('--dl',(Math.random()*4)+'s');
+  starsCont.appendChild(s);
+}
+
+// COUNTDOWN
+function tick(){
+  const diff=new Date('2027-07-07T22:00:00')-new Date();
+  if(diff<=0){['d','h','m','s'].forEach(k=>document.getElementById('cd-'+k).textContent='0');return;}
+  document.getElementById('cd-d').textContent=Math.floor(diff/864e5);
+  document.getElementById('cd-h').textContent=String(Math.floor((diff%864e5)/36e5)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor((diff%36e5)/6e4)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor((diff%6e4)/1e3)).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+// TABS
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('cat-nav').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(fadeIn,80);
+}
+
+// FADE
+function fadeIn(){
+  document.querySelectorAll('.fade:not(.in)').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-50) el.classList.add('in');
+  });
+}
+window.addEventListener('scroll',fadeIn);
+setTimeout(fadeIn,150);
+
+// OVERVIEW TASKS
+function toggleTask(el){
+  el.classList.toggle('done');
+  el.querySelector('.ot-chk').textContent=el.classList.contains('done')?'✓':'';
+}
+
+// ZIMMER
+const people=['Cemre','Alessio','Roko','Bertan','Filip'];
+const zData={1:[],2:[],3:[],4:[]};
+let activeZ=null;
+function openZ(card,num){
+  document.querySelectorAll('.z-card').forEach(c=>c.classList.remove('active'));
+  card.classList.add('active'); activeZ=num;
+  document.getElementById('z-lbl').textContent='Zimmer '+num;
+  const picks=document.getElementById('z-picks'); picks.innerHTML='';
+  people.forEach(p=>{
+    const btn=document.createElement('button'); btn.className='z-pick'+(zData[num].includes(p)?' chosen':'');
+    btn.textContent=p; btn.onclick=()=>btn.classList.toggle('chosen'); picks.appendChild(btn);
+  });
+  document.getElementById('z-modal').style.display='block';
+}
+function saveZ(){
+  if(!activeZ)return;
+  const chosen=[...document.querySelectorAll('#z-picks .z-pick.chosen')].map(b=>b.textContent);
+  zData[activeZ]=chosen;
+  const el=document.getElementById('zp-'+activeZ);
+  el.innerHTML=chosen.length?chosen.map(p=>`<div class="z-prs">${p}</div>`).join(''):'<div class="z-prs">Offen</div>';
+  document.getElementById('z-modal').style.display='none';
+  document.querySelectorAll('.z-card').forEach(c=>c.classList.remove('active'));
+}
+
+// PACKLISTE
+const packData=[
+  {cat:'🧴 Basics',items:['Reisepass / ID','Tickets & Buchungsbestätigungen','Ladegeräte & Powerbank','Sonnenbrille','Sonnencreme SPF 50+','Kopfhörer / Earbuds']},
+  {cat:'👕 Kleidung',items:['Leichte T-Shirts (7+)','Shorts (4+)','Badezeug (2+)','Wanderschuhe / Sneakers','Flip Flops','1× Ausgehoutfit','Leichte Regenjacke']},
+  {cat:'💊 Gesundheit',items:['Reiseapotheke','Mückenspray (DEET)','Durchfall-Tabletten','Schmerzmittel','Pflaster & Wundcreme','Sonnenbrand-Creme','Malaria-Prophylaxe prüfen']},
+  {cat:'🔌 Technik',items:['Adapter (Thailand Typ A/B)','Kamera / GoPro','Speicherkarten extra','Powerbank 20000 mAh','Wasserdichtes Handy-Case','USB-C Kabel (2×)']},
+  {cat:'💼 Dokumente',items:['Reisepass (gültig!)','Kopie Reisepass','Versicherungspolice','Bargeld CHF / THB','Kreditkarte (2×)','Flugtickets ausgedruckt']},
+  {cat:'🏖️ Strand & Fun',items:['Badehandtuch','Schnorchelset','Wasserdichte Tasche','Strandspiele / Karten','Reisekissen (Flug)','Ohropax / Schlafmaske']},
+];
+function buildPack(){
+  const g=document.getElementById('pg'); g.innerHTML='';
+  const saved=JSON.parse(localStorage.getItem('ks-pack')||'{}');
+  packData.forEach((cat,ci)=>{
+    const d=document.createElement('div'); d.className='pack-cat';
+    let h=`<h3>${cat.cat}</h3>`;
+    cat.items.forEach((item,ii)=>{
+      const k=`${ci}-${ii}`, done=saved[k];
+      h+=`<div class="p-item${done?' done':''}" onclick="togPack(this,'${k}')"><div class="p-chk">${done?'✓':''}</div><span>${item}</span></div>`;
+    });
+    d.innerHTML=h; g.appendChild(d);
+  });
+  updateProg();
+}
+function togPack(el,k){
+  el.classList.toggle('done');
+  el.querySelector('.p-chk').textContent=el.classList.contains('done')?'✓':'';
+  const saved=JSON.parse(localStorage.getItem('ks-pack')||'{}');
+  saved[k]=el.classList.contains('done');
+  localStorage.setItem('ks-pack',JSON.stringify(saved));
+  updateProg();
+}
+function updateProg(){
+  const all=document.querySelectorAll('#pg .p-item'), done=document.querySelectorAll('#pg .p-item.done');
+  const pct=all.length?done.length/all.length*100:0;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pt').textContent=`${done.length} / ${all.length} gepackt`;
+}
+function resetPack(){ localStorage.removeItem('ks-pack'); buildPack(); }
+buildPack();
+</script>
+</body>
+</html>
